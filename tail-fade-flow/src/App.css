@@ -1,0 +1,129 @@
+
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+/* Animation for the badge counter */
+@keyframes bounce-once {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-bounce-once {
+  animation: bounce-once 0.8s cubic-bezier(0.28, 0.84, 0.42, 1);
+}
+
+/* Shadow glow effect for neon white text */
+.shadow-glow {
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 20px rgba(255, 255, 255, 0.4);
+}
+
+/* Animation for the fly effect - more pronounced */
+@keyframes pulse-heartbeat {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+}
+
+/* New purple neon pulse animation */
+@keyframes glow-pulse-purple {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(108, 92, 231, 0.3);
+    border-color: rgba(108, 92, 231, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(108, 92, 231, 0.8), 0 0 10px rgba(108, 92, 231, 0.4);
+    border-color: rgba(108, 92, 231, 0.7);
+  }
+}
+
+.animate-glow-pulse-purple {
+  animation: glow-pulse-purple 2s infinite ease-in-out;
+}
+
+.animate-pulse-heartbeat {
+  animation: pulse-heartbeat 1.5s infinite ease-in-out;
+}
+
+/* Quick flash animation */
+@keyframes quick-flash {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-quick-flash {
+  animation: quick-flash 0.8s ease-out;
+}
+
+/* Briefcase glow pulse animation */
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(108, 92, 231, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(108, 92, 231, 0.8);
+  }
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 1.5s infinite ease-in-out;
+}

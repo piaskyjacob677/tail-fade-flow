@@ -1,0 +1,100 @@
+import React, { useState, useEffect } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
+import ChatHeader from "./chat/ChatHeader";
+import CommentsList from "./chat/CommentsList";
+import CommentInput from "./chat/CommentInput";
+import { Comment, InlineSmackTalkProps } from "./chat/types";
+import axios from "axios";
+
+const InlineSmackTalk = ({ isOpen, onClose, itemId, itemTitle }: InlineSmackTalkProps) => {
+  const [comments, setComments] = useState<Comment[]>([]);
+  const [newComment, setNewComment] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [currentUser, setCurrentUser] = useState<any>(null);
+  const { toast } = useToast();
+
+  useEffect(() => {
+    if (isOpen && itemId) {
+      loadComments();
+    }
+  }, [isOpen, itemId]);
+  console.log(itemId)
+  const loadComments = async () => {
+    setIsLoading(true);
+    try {
+      const { data } = await axios.get("/dashboard/comment/" + itemId.split("-")[itemId.split("-").length-1]);
+      setComments(data || []);
+    } catch (error) {
+      console.error('Error loading comments:', error);
+      toast({
+        title: "Error",
+        description: "Failed to load comments",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleSubmitComment = async () => {
+    if (!newComment.trim()) return;
+
+    setIsSubmitting(true);
+    try {
+      const { data } = await axios.post("/dashboard/comment/" + itemId.split("-")[itemId.split("-").length-1], {
+        content: newComment.trim()
+      })
+      setNewComment("");
+      await loadComments();
+    } catch (error) {
+      console.error('Error posting comment:', error);
+      toast({
+        title: "Error",
+        description: "Failed to post comment",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleLikeComment = async (commentId: string, isCurrentlyLiked: boolean) => {
+    try {
+      const { data } = await axios.put("/dashboard/comment/" + commentId);
+      await loadComments();
+    } catch (error) {
+      console.error('Error toggling like:', error);
+      toast({
+        title: "Error",
+        description: "Failed to update like",
+        variant: "destructive",
+      });
+    }
+  };
+
+  if (!isOpen) return null;
+
+  return (
+    <div className="bg-black border-l border-r border-b border-[#AEE3F5] overflow-hidden animate-in slide-in-from-top-4 duration-300 h-80 flex flex-col">
+      <ChatHeader itemTitle={itemTitle} onClose={onClose} />
+
+      <CommentsList
+        comments={comments}
+        isLoading={isLoading}
+        onLikeComment={handleLikeComment}
+      />
+
+      <CommentInput
+        newComment={newComment}
+        setNewComment={setNewComment}
+        onSubmit={handleSubmitComment}
+        isSubmitting={isSubmitting}
+        currentUser={currentUser}
+      />
+    </div>
+  );
+};
+
+export default InlineSmackTalk;

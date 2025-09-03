@@ -1,0 +1,319 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 0%; /* Black background */
+    --foreground: 0 0% 100%; /* White text */
+
+    --card: 0 0% 5%; /* Very dark gray for cards */
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 5%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 250 84% 63%; /* Neon purple */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 25 95% 53%; /* Neon orange */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 70%;
+
+    --accent: 0 0% 15%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 250 84% 63%;
+
+    --radius: 0.75rem;
+    
+    /* Custom colors as CSS variables for direct access in inline styles */
+    --onetime-purple: #6C5CE7;
+    --onetime-orange: #F97316;
+    --onetime-green: #10B981;
+    --onetime-red: #AEE3F5; /* Changed from #EF4444 to icy blue */
+  }
+
+  .dark {
+    /* Keep dark mode variables the same as root since we're using dark by default */
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+
+    --card: 0 0% 5%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 5%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 250 84% 63%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 25 95% 53%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 70%;
+
+    --accent: 0 0% 15%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 250 84% 63%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  .onetime-container {
+    @apply mx-auto w-full max-w-md px-6 pb-24 pt-6;
+  }
+  
+  .filter-button {
+    @apply inline-flex h-9 items-center justify-center rounded-full border border-input bg-background px-4 py-2 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground;
+  }
+  
+  .filter-button.active {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90;
+  }
+
+  .bettor-card {
+    @apply relative overflow-hidden rounded-xl bg-card p-5 shadow-md transition-all hover:shadow-lg border border-white/10;
+  }
+
+  .stat-card {
+    @apply flex flex-col items-center justify-center rounded-lg bg-muted p-3 text-center border border-white/5;
+  }
+
+  .bottom-nav {
+    @apply fixed bottom-0 left-0 z-50 flex w-full items-center justify-around border-t border-white/10 bg-black py-4;
+  }
+
+  .nav-item {
+    @apply flex flex-col items-center justify-center text-xs font-medium text-white/70;
+  }
+
+  .nav-item.active {
+    @apply text-primary;
+  }
+  
+  .neon-glow {
+    @apply shadow-[0_0_10px_rgba(108,92,231,0.5)];
+  }
+  
+  .neon-text {
+    @apply text-transparent bg-clip-text bg-gradient-to-br from-primary via-primary to-white/90;
+  }
+  
+  /* Wave text container styling */
+  .wave-text-container {
+    @apply relative overflow-hidden;
+  }
+  
+  /* Base word styling */
+  .wave-text-container .word {
+    @apply inline-block transition-all duration-200 ease-in-out origin-center;
+  }
+
+  /* Digital display styling for countdown timer - updated to use icy blue */
+  .digital-display {
+    text-shadow: 
+      0 0 5px #AEE3F5,
+      0 0 10px #AEE3F5,
+      0 0 15px #AEE3F5;
+    filter: brightness(1.2);
+  }
+
+  /* Notification animations */
+  .shadow-glow {
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.6);
+  }
+
+  .animate-subtle-shake {
+    animation: subtle-shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  }
+
+  .animate-bounce-pop {
+    animation: bounce-pop 1.2s ease-in-out;
+  }
+
+  .animate-quick-flash {
+    animation: quick-flash 0.7s ease-out forwards;
+  }
+
+  .animate-float-1 {
+    animation: float-around 5s ease-in-out infinite;
+  }
+
+  .animate-float-2 {
+    animation: float-around 7s ease-in-out infinite reverse;
+  }
+
+  .animate-float-3 {
+    animation: float-around 6s ease-in-out infinite;
+    animation-delay: 0.5s;
+  }
+
+  .animate-text-reveal {
+    animation: text-reveal 0.8s ease-out forwards;
+  }
+
+  /* Custom neon pulse animation - clean version without glow */
+  .animate-pulse-neon-clean {
+    animation: pulse-neon-clean 2s ease-in-out infinite;
+  }
+
+  /* Seven-segment display font styling - updated to use icy blue */
+  .seven-segment-font {
+    font-family: 'Courier New', 'Lucida Console', 'Monaco', monospace;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-shadow: 
+      0 0 3px #AEE3F5,
+      0 0 6px #AEE3F5,
+      0 0 9px #AEE3F5;
+    filter: brightness(1.3);
+    /* Make numbers appear more blocky like seven-segment displays */
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Animation keyframes */
+@keyframes subtle-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-2px);
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes bounce-pop {
+  0%, 20% {
+    transform: scale(0.9);
+  }
+  40% {
+    transform: scale(1.1);
+  }
+  60% {
+    transform: scale(0.95);
+  }
+  80% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes quick-flash {
+  0% {
+    opacity: 0.8;
+  }
+  30% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes float-around {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(8px, -8px);
+  }
+  50% {
+    transform: translate(0, -15px);
+  }
+  75% {
+    transform: translate(-8px, -8px);
+  }
+}
+
+@keyframes text-reveal {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Clean neon pulse animation - stays icy blue, only changes opacity */
+@keyframes pulse-neon-clean {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Keep all existing keyframes */
+@keyframes highlight-text {
+  0% {
+    background-position: -100%;
+    opacity: 0.8;
+  }
+  100% {
+    background-position: 200%;
+    opacity: 1;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Icy blue glow pulse animation */
+@keyframes glow-pulse {
+  0%, 100% { 
+    box-shadow: 0 0 5px rgba(174, 227, 245, 0.3);
+    border-color: rgba(174, 227, 245, 0.3);
+  }
+  50% { 
+    box-shadow: 0 0 25px rgba(174, 227, 245, 0.8), 0 0 10px rgba(174, 227, 245, 0.4);
+    border-color: rgba(174, 227, 245, 0.7);
+  }
+}

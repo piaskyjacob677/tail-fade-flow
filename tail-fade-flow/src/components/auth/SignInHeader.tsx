@@ -1,0 +1,19 @@
+
+import React from "react";
+import { staticUrl } from "@/config/axios";
+
+const SignInHeader: React.FC = () => {
+  return (
+    <div className="text-center">
+      <img 
+        src={staticUrl + "/lovable-uploads/15b68287-6284-47fd-b7cf-1c67129dec0b.png"} 
+        alt="Fade Zone logo" 
+        className="h-48 mx-auto mb-2"
+      />
+      <h1 className="text-2xl font-bold text-white">Welcome Back to Fade Zone</h1>
+      <p className="text-muted-foreground mt-1">Sign in to continue</p>
+    </div>
+  );
+};
+
+export default SignInHeader;

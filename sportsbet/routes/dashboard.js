@@ -1,0 +1,17 @@
+const express = require('express');
+const router = express.Router();
+const dashboardCtr = require("../controllers/dashboard");
+const authCtr = require("../controllers/auth");
+router.get('/fades', authCtr.requireAuth, dashboardCtr.getFades);
+router.get('/users', authCtr.requireAuth, dashboardCtr.getUsers);
+router.get('/leaders', authCtr.requireAuth, dashboardCtr.getLeaders);
+router.get('/trends', authCtr.requireAuth, dashboardCtr.getTrends);
+router.get('/profile', authCtr.requireAuth, dashboardCtr.getProfile);
+router.get('/profile/:id', authCtr.requireAuth, dashboardCtr.getProfile);
+router.get('/publicFade', authCtr.requireAuth, dashboardCtr.getPublicFade);
+router.post('/fadeout', authCtr.requireAuth, dashboardCtr.fadeout);
+router.get('/plans', authCtr.requireAuth, dashboardCtr.plans);
+router.get('/comment/:trendId', authCtr.requireAuth, dashboardCtr.getComments);
+router.post('/comment/:trendId', authCtr.requireAuth, dashboardCtr.createComment);
+router.put('/comment/:commentId', authCtr.requireAuth, dashboardCtr.likeComment);
+module.exports = router;
